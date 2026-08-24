@@ -1,5 +1,35 @@
 # Where this could go next
 
+Two independent threads.  They share nothing but the subject, so they can be picked up in either
+order, or by different sessions.
+
+**Thread 1 — sharpen the bound by learning from the other machinery.**  Items A1–A2, B1–B3.
+The core of it is one substitution: our uniform angle net costs us a `σ`-shrink that is a handicap
+on the *certificate*, not just the check.  Mira's adaptive pose-space subdivision has no shrink and
+certifies to `3×10⁻⁷` where we need `4×10⁻³`.  Swap that in, add a weighted analogue of the
+triangle-piercing lemma, and the remaining ~0.02 up to the `ν_f ≈ 3.95` ceiling should fall out.
+Past the ceiling needs B3, which is a genuine research problem.
+
+**Thread 2 — collate, connect, and contribute.**  Items D1–D5.  Note the mechanism differs by
+target and "send a PR" is often the *wrong* one:
+
+| target | mechanism | why |
+|---|---|---|
+| Mira, Fort | GitHub issue | repos are live; issues enabled; cross-check + license ask |
+| Burns, Massaccesi | blog comment / Twitter | no repos exist for their certificates |
+| Ellsworth (kingbird) | GitHub issue on `Davidebyzero/*` | no repo behind the site, no email anywhere |
+| Friedman (DS7 Table 2) | **email**, not PR | no outside PR has ever been merged; he edits by hand |
+| `formal-conjectures` | PR | genuinely PR-friendly, and we have Lean to offer |
+| a lower-bound registry (D5) | build it | nothing like it exists |
+
+One caution for thread 2.  Everything in this space right now is unrefereed and computer-produced,
+including ours, and both n=17 blog authors flag their own numbers "(?)".  Adding a fifth
+unrecorded claim is low value; being the one that brings independent cross-checking, rejection
+tests, a formal reduction, and a place for results to live is high value.  Lead with the
+verification story, not the number.
+
+---
+
 Ordered by value, with an honest note on what each is worth.
 
 ## A. Adopt from the Mira / Fort lineage
