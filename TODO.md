@@ -1,5 +1,26 @@
 # Where this could go next
 
+## Status (2026-08-23)
+
+Track 0 — **ship** — is done: the repo is published, CI re-verifies every certificate and
+runs the rejection tests on every push, certificates are pinned by SHA-256, and the
+generation path (LP → scale-to-critical) is documented and scripted, so the bound can be
+*reproduced* and not merely *checked*.
+
+Three defects were found and fixed while doing it, all in the credibility-critical docs:
+
+* `VERIFICATION.md` claimed the main certificate verifies at `N = 2000`.  It does not — it
+  is rejected up to `N ≤ 4000` (min covered weight `0.998704` at `θ ≈ 20.96°`) and first
+  passes at `N = 6000`.  The `1.000002` figure quoted against `N = 2000` was the `N = 6000`
+  result.  The bound is unaffected; the log was wrong.  This is the σ-shrink handicap
+  biting on our own certificate, and is now recorded as evidence for A1.
+* `certificates/FORMAT.md` claimed the 56-point set is critical at `λ = 400/397`
+  (container `1520/397`).  It is not: there an axis-aligned square captures only `4/5`,
+  stable from `N = 2000` to `N = 200000`.  True critical size is `760/199 = 3.819095`.
+* `VERIFICATION.md` pointed at `runs/…` paths that are gitignored and absent from a clone.
+
+Remaining work is the two threads below.
+
 Two independent threads.  They share nothing but the subject, so they can be picked up in either
 order, or by different sessions.
 
@@ -56,9 +77,13 @@ produce genuinely better certificates rather than merely cheaper checks.
 Mira ships three checkers that each check everything (fast C++, bigint C++, pure Python).  Ours
 should too, even if slow.
 
-**A4. Deterministic regeneration, artifact hashes, CI.**  Fort's repo runs `verify_archived.sh` in
-GitHub Actions on every push; Mira publishes SHA-256 of both compressed and raw certificates.
-Cheap to add, and it is what makes a claim auditable rather than assertable.
+**A4. Deterministic regeneration, artifact hashes, CI.**  ~~Fort's repo runs
+`verify_archived.sh` in GitHub Actions on every push; Mira publishes SHA-256 of both
+compressed and raw certificates.~~  **Done** — `.github/workflows/verify.yml` runs the full
+`verify.sh` plus a hash check on every push and monthly; `certificates/SHA256SUMS` pins both
+artifacts; `search/scale_to_critical.py` reproduces the scaling step.  Still open: step 1 of
+generation (`lp_search.py`) is a time-limited stochastic search and so is not bit-reproducible.
+Seeding it, or archiving the exact LP input, would close that.
 
 **A5. Publish `points.json` alongside the plain-text format.**  Their self-describing schema is
 better than our bare integer file; add a `weights` field and a `weight_denominator`, and our data

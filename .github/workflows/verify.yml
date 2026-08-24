@@ -1,0 +1,36 @@
+name: verify
+
+# The point of this repo is that the claim is checkable, so the claim is
+# checked on every push.  If this badge is not green, do not believe the number.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    # Monthly, so bit-rot in the toolchain surfaces before someone else finds it.
+    - cron: '0 6 1 * *'
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            verify/target
+          key: ${{ runner.os }}-cargo-${{ hashFiles('verify/Cargo.lock') }}
+
+      - name: Check certificate hashes
+        run: sha256sum -c certificates/SHA256SUMS
+
+      - name: Verify every certificate, and the rejection tests
+        run: ./verify.sh
