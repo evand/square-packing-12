@@ -88,8 +88,35 @@ not been updated since 2009; it still lists Green's 4.4452 for `n = 17`, so *non
 2026 results are recorded.  Route: `github.com/erich-friedman/erich-friedman.github.io` (issues
 open, outside PRs merged) or Friedman directly.
 
-**D4. Ellsworth's tables** track best-known *packings* (upper bounds) and have no lower-bound
-column — so our result has no home there as things stand.  Worth asking whether he wants one.
+**D4. Ellsworth / kingbird — corrected.**  The main squares-in-squares table is upper-bounds-only,
+but he *also* hosts an edited copy of the DS7 survey at
+https://kingbird.myphotos.cc/packing/squares.html , and **that copy does carry Table 2, the
+lower-bound table** — currently still showing Green's `(40√2+19)/17 ≈ 4.4452` for `n = 17` and
+Stromquist's `3.7888` for `n = 11`, newest reference 2023.  So there *is* a home for a lower bound
+on that domain; it is simply stale.  Practical detail: the page has no email and no submission
+policy, and there is no repo behind it — the site is static files under a photo-gallery host, and
+the per-packing SVGs (`square-<n>.svg`) *are* the dataset, each carrying its exact constants as
+XML entities plus a full attribution chain in XML comments.  The only contact route is a GitHub
+issue on one of https://github.com/Davidebyzero 's repos (his `erich-friedman.github.io` fork is
+the natural one).  The page also has an Edit Mode ([E] to edit, [S] to download an SVG in the
+site's own format) — de facto the submission format for *packings*.
+
+**D4b. Friedman's repo is the wrong mechanism; email is the right one.**  On
+`erich-friedman.github.io`: issues are open but unanswered, and **no outside PR has ever been
+merged** — Ellsworth's PR #5 was closed unmerged yet its content appeared on the site anyway, so
+Erich edits by hand from email.  Route: `erichfriedman68@gmail.com`, mentioning the file path
+`papers/squares/squares.html` (Table 2).  His written submission guidelines cover packings, not
+lower-bound certificates, so this would be a slightly novel request.
+
+**D4c. Venues that are *not* available.**  OEIS has no sequence for `s(n)` (it is irrational and
+mostly unknown), so there is nothing to submit against.  Wikipedia cites DS7 and links kingbird,
+and gives no `n = 17` lower bound at all — but a self-published certificate is WP:SPS and would be
+reverted; that needs arXiv or the EJC survey first.  MathWorld carries no lower bounds.
+
+**D4d. One venue that *is* contribution-friendly and fits what we already have:**
+`google-deepmind/formal-conjectures` — a Lean formalisation repo that accepts PRs, and which
+already has issue #646 "Seventeen square packing problem".  We have a Lean development; a
+formal statement of the `s(12)` problem plus our proved reduction lemma would be in scope.
 
 **D5. Collate best-known lower bounds somewhere, with certificates attached.**  *Lower priority,
 but a real gap and a service to the field.*  Right now:
