@@ -75,6 +75,11 @@ set on the axis-aligned slice, plus the `3×10⁻⁷` criticality measurement), 
 the other exists.  Mira's paper cites neither Burns nor Massaccesi; neither blog cites Mira or
 Fort.  They are working in parallel and unaware.
 
+  While there: **ask Mira to add a LICENSE file.**  The repo has none.  That does not affect
+  citing the theorem or reusing the point data (facts, not expression), but it does leave the
+  status of the checker source ambiguous for anyone wanting to adapt it.  A one-line request,
+  trivial for them to act on, useful to everyone downstream.
+
 **D2. Tell Burns and Massaccesi** — we are downstream of their idea, and `n = 12` is a case they
 did not try.
 
