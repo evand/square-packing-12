@@ -90,3 +90,19 @@ open, outside PRs merged) or Friedman directly.
 
 **D4. Ellsworth's tables** track best-known *packings* (upper bounds) and have no lower-bound
 column — so our result has no home there as things stand.  Worth asking whether he wants one.
+
+**D5. Collate best-known lower bounds somewhere, with certificates attached.**  *Lower priority,
+but a real gap and a service to the field.*  Right now:
+
+* Ellsworth's tables record best-known **packings** and mark which are **proven optimal** — so a
+  proof of `s(12) = 4` would flip that entry and is submission-worthy there, but an intermediate
+  bound like `3.931795` has no home in them at all;
+* DS7 Table 2 is the only lower-bound table anywhere, and has not moved since 2009;
+* the four 2026 results (Fort, Mira, Burns, Massaccesi) are recorded nowhere, and the two families
+  producing them do not cite each other.
+
+A plain, well-cited table of best-known lower bounds — each row carrying a machine-checkable
+certificate and a verifier that reproduces it — would fix all three at once.  It is mostly
+curation rather than research, which is exactly why nobody has done it.  Natural shape: a repo
+with one directory per `n`, the `points.json`-style certificate, and CI that re-verifies every
+entry on push, so the table cannot rot the way DS7 did.
