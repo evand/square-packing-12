@@ -81,11 +81,11 @@ should too, even if slow.
 `verify_archived.sh` in GitHub Actions on every push; Mira publishes SHA-256 of both
 compressed and raw certificates.~~  **Done** — `.github/workflows/verify.yml` runs the full
 `verify.sh` plus a hash check on every push and monthly; `certificates/SHA256SUMS` pins both
-artifacts; `search/scale_to_critical.py` reproduces the scaling step.  Still open: step 1 of
-generation (`lp_search.py`) is a time-limited stochastic search and so is not bit-reproducible.
-Seeding it, or archiving the exact LP input, would close that.
+artifacts; `search/scale_to_critical.py` reproduces the scaling step.  Closed: `lp_search.py --iters --seed` is
+bit-reproducible on one machine and `--dump-lp`/`--resolve` archive and replay the exact LP
+(`search/REPRODUCIBILITY.md`); cross-machine identity is not claimed.
 
-**A5. Publish `points.json` alongside the plain-text format.**  Their self-describing schema is
+**A5. ~~Publish `points.json` alongside the plain-text format.~~  Done — `certificates/*.json`, `search/export_points.py --roundtrip`.**  Their self-describing schema is
 better than our bare integer file; add a `weights` field and a `weight_denominator`, and our data
 becomes readable by anyone in either family.
 
