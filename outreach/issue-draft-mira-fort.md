@@ -40,7 +40,7 @@ thoroughly verified one. Neither side seems aware of the other.
 citing the theorem or the point data, but it leaves the status of the checker source ambiguous for
 anyone wanting to adapt it — and the architecture deserves to be adapted.
 
-For reference, my `n = 12` work is at <REPO URL>: `s(12) ≥ 3920/997 = 3.931795…`, improving
+For reference, my `n = 12` work is at https://github.com/evand/square-packing-12 (write-up: https://evand.github.io/square-packing-12/): `s(12) ≥ 3920/997 = 3.931795…`, improving
 Stromquist's 2003 bound of `2 + 4/√5 ≈ 3.788854` which DS7 still lists. Certificate, exact
 verifier, rejection tests, and a Lean proof of the reduction step are all there. Practices I took
 from your repo: rejection tests, a self-describing certificate file, and publishing checkers
