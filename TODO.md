@@ -73,7 +73,7 @@ three vertices carry weights summing to `≥ 1` certifies its whole region for a
 Worth adding both as a verification shortcut **and** as a constraint type in the LP, where it may
 produce genuinely better certificates rather than merely cheaper checks.
 
-**A3. Make the independent Python checker exhaustive.**  `xcheck.py` currently samples angle bins.
+**A3. ~~Make the independent Python checker exhaustive.~~  Done — `xcheck.py --all`; see `VERIFICATION.md` 4b.**  `xcheck.py` currently samples angle bins.
 Mira ships three checkers that each check everything (fast C++, bigint C++, pure Python).  Ours
 should too, even if slow.
 
