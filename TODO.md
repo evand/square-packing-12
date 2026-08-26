@@ -112,7 +112,7 @@ square" structure that makes `n = 12` work, and nobody has run it.
 
 ## C. Verification hardening
 
-**C1. Extend the Lean development beyond the reduction.**  Lean currently proves *unavoidable set
+**C1. Extend the Lean development beyond the reduction.**  The 81-point uniform certificate (`s(12) >= 35/9`, every unit square contains 7 of 81 points) is now the natural `native_decide` target: no weights, one sentence.  Lean currently proves *unavoidable set
 of weight `W` ⟹ at most `W` squares*, which is the mathematical core but not the computation.
 The angle-net inclusion lemma (a unit square contains the concentric `σ`-square at a nearby angle)
 is ordinary geometry and very formalisable.  The exhaustive sweep is the hard part — plausibly
