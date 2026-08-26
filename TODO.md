@@ -1,5 +1,17 @@
 # Where this could go next
 
+## Status (2026-08-25)
+
+Bound now `s(12) >= 15680/3951 = 3.968616` (was 3.931795), from re-optimising weights with
+the exact verifier as separation oracle plus column generation (`search/TIGHTEN.md`); the
+certificate at the old bound shrank from 788 to 224 points.  Column generation at 3.9696 no
+longer gets below 12, so **this method is exhausted to within ~0.001** — B2 is effectively done
+and A1 (removing the σ-shrink) is now worth at most that much.  Everything past here is B3.
+Also new: a uniform certificate `s(12) >= 35/9` (81 points, 7 per square,
+`search/uniform/UNIFORM.md`), an exhaustive Python checker, 42 rejection tests that found and
+fixed two verifier soundness bugs, reproducible LP search, `points.json` companions, and an
+adversarial audit of Mira's checkers (`outreach/mira-audit/`).
+
 ## Status (2026-08-23)
 
 Track 0 — **ship** — is done: the repo is published, CI re-verifies every certificate and
@@ -95,7 +107,7 @@ becomes readable by anyone in either family.
 `ν_f(s)` reaches 12; we estimate `s ≈ 3.95–3.96` from partial runs.  Worth computing properly — it
 tells everyone, including us, exactly where this technology stops.
 
-**B2. Reach the ceiling.**  With A1 in place, LP runs at `s = 3.94–3.95` with finer cells should
+**B2. ~~Reach the ceiling.~~  Done to within ~0.001 (`search/TIGHTEN.md`).**  With A1 in place, LP runs at `s = 3.94–3.95` with finer cells should
 close most of the remaining `0.02`.  Compute, not mathematics.
 
 **B3. Beat the ceiling — certificate + case analysis.**  The only route to `s(12) = 4` by this
