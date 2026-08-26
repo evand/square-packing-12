@@ -91,7 +91,7 @@ becomes readable by anyone in either family.
 
 ## B. Push the bound
 
-**B1. Pin down the ceiling.**  By LP duality the method dies where the fractional packing number
+**B1. Pin down the ceiling.**  *Partly done* (`search/CEILING.md`, `search/nu_f.py`): rigorous upper bounds `U(s)` on `ν_f` from scaled exact certificates (12.016 at 3.94, 12.26 at 3.955); rigorous lower bounds from explicit packings are too loose (~10–10.8) to show `ν_f ≥ 12` anywhere below 4, so the proved bracket is still the trivial `[3920/997, 4]`.  Heuristic crossing ≈ 3.94–3.97.  Closing the lower side needs direct packing column generation at finer pitch.  Also found: `ν_f(4) = 16` is an open-convention statement; in the closed convention used here `ν_f(4)` is the left limit.  By LP duality the method dies where the fractional packing number
 `ν_f(s)` reaches 12; we estimate `s ≈ 3.95–3.96` from partial runs.  Worth computing properly — it
 tells everyone, including us, exactly where this technology stops.
 
