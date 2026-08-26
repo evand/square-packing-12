@@ -118,7 +118,7 @@ The angle-net inclusion lemma (a unit square contains the concentric `σ`-square
 is ordinary geometry and very formalisable.  The exhaustive sweep is the hard part — plausibly
 `native_decide` on the 56-point certificate, almost certainly not on the 788-point one.
 
-**C2. More rejection tests.**  Seven now.  Add: non-symmetric sets (exercise the `[0,90°)` path),
+**C2. ~~More rejection tests.~~  Done — 42 checks; they found two soundness bugs (negative weights unchecked; centre box too small above 45°) and several panics, all fixed and logged in `VERIFICATION.md`.**  Was: seven.  Add: non-symmetric sets (exercise the `[0,90°)` path),
 points outside the container, zero-weight and negative-weight inputs, malformed headers,
 denominators that do not divide the container side.
 
