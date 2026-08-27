@@ -1,5 +1,69 @@
 # Where this could go next
 
+## Status (2026-08-26)
+
+Five things were measured today; they are separated below into what is **established** and
+what is only **suggested**.  Write-ups: `search/DUAL.md`, `search/DUAL_EXACT.md`,
+`search/CLOSED4.md`, `search/TIGHTSET.md`, `search/N11.md`, `notes/proof-anatomy.md`.
+
+**Established (rigorous unless marked heuristic):**
+
+* **The ceiling of the pure LP method is pinned: `s* ∈ [3.968616, 3.99)`.**  An explicit
+  fractional packing at `t = 399/100` of mass `12.00823` with coverage `< 1`, certified in
+  exact rational arithmetic, so no cover of weight `< 12` exists at any `t ≥ 3.99`.  B1 is done.
+  Heuristic: the crossing is probably just below 3.99 (`L(3.98) ≥ 11.918`, `L(3.97) ≥ 11.807`,
+  float-certified but not converged).
+* **Hence a closed-semantics cover of `[0,4]²` costs `≥ 12.008`.**  Best explicit one found:
+  `12.51` (heuristic, stress-tested; the sampled LP sits at 12.3–12.4); 91 % of its weight lies
+  exactly on the grid lines `x, y ∈ {1,2,3}`, none on the walls — the optimum is a segment
+  measure, as `CEILING.md` had guessed.
+* **`s(11) ≥ 3040/797 = 3.8143`** (was Stromquist's 3.7889), exact certificate, shipped.  The
+  `n = 11` LP crosses 11 at `≈ 3.815` (heuristic bracket of width 0.001), i.e. `0.06` below
+  Trump's `3.877083`: the pure method has a required gap for `n = 11` as well, twice the one
+  for `n = 12`.  The `n = 11` half of B4 is done; its old claim ("gains nothing") was wrong.
+* **Structure of the extremal fractional packing at 3.99** (float-certified measure): half the
+  mass is a rigid frame — four corner squares at mass `0.85` each, eight axis-aligned wall
+  squares at `0.22–0.27` — and half is a genuinely fractional many-angle interior (tilted
+  poses leaning on the walls, a ring of 45° diamonds).  **Near-tight set of the shipped
+  certificate**: at the critical size one `C4` orbit of corner poses at *all* angles; at
+  `E = 0.134` a frame plus a central pinwheel.  Rescaling a critical certificate never gives
+  `E < 0.134`, because `m(t)` jumps discontinuously above the critical side (atoms sit on the
+  tight squares' boundaries); a small `E` at `t` needs a cover re-optimised *at* `t`.
+* **Literature anatomy** (Bentz 2010/2016, Nagamochi 2005, Stromquist 1984/2003): every
+  published `s(m²−3)` proof works in closed semantics (dilated squares, boundary points count);
+  deficit of the best pure point set against `n − 1` is 3 for `n = 12` — the worst case in the
+  table (13: 2, 22/33: 1, 46: 0, 45: 1); every leaf of Bentz's 13-proof is a cost-12
+  configuration; and "≤ 3 unit squares in a strip of height < 2 and length < 4" is **false**
+  (Stromquist 1984-III: four fit in `1.9 × 3.9475`), so Nagamochi's rectangle theorem (which
+  needs both sides ≥ 2) says nothing about the wall strips of our problem.
+* **Correction to A1 below.**  Erosion-based verification (our σ-shrink, cell cores, Mira's
+  subdivision) cannot certify *any* closed-semantics cover of `[0,4]²` with `W < 16`, whatever
+  the erosion: it certifies eroded squares, and 16 eroded unit squares fit disjointly.  Covers of
+  cost 14 do exist there (Friedman), so this is a statement about verifiers, not covers: any
+  argument at the limit `s = 4` needs exact verification at the zero-margin poses (squares on
+  a wall or a grid line), which is what Bentz's non-avoidance lemmas are.  A1 is therefore not
+  "worth ≤ 0.001" — it is mandatory for a limit argument and worth nothing for the bound.
+
+**Suggested (not established; ordered by my estimate of value):**
+
+* **B3 design.**  Certificate = points **plus segment densities on the `#` lines** (for
+  rational rotations the length a square captures on an axis-parallel line is rational, so
+  segments are exactly verifiable with the existing arithmetic) **plus pose-region capacities**
+  with the Lagrangian reduction `n ≤ Σ w + Σ_R k_R y_R` (Lean generalises trivially).  First
+  branch: how many corners hold a square (the 3.99 measure wants `0.85` in each of four; an
+  integral packing has 0 or 1).  Leaves: compact capacity statements certified by the eroded
+  LP; wall strictness lemmas ("each box takes `> 1` of the line") supplied analytically, as in
+  Bentz/Nagamochi.  The excess budget at the limit is `0.008–0.5`, not 3.  Size of the case
+  tree: unknown.  Nothing here has been tried.
+* **Measure `E(t)` properly**: re-optimise a cover *at* `t = 3.97–3.99` with `tighten.py`
+  (verifier as oracle) instead of rescaling; the near-tight set of such a cover is the honest
+  input to a case split.
+* **`n = 45`**: run the closed-semantics cover LP at `[0,7]²` (generalise `closed4.py`).
+  Literature deficit is 1; a weighted cover of cost `< 45` would prove `s(45) = 7` with no
+  case analysis, given exact zero-margin verification.  Cheapest high-upside experiment.
+* **`n = 11`**: leave it; gap 0.06 and the target packing is tilted and irrational.
+* **Outreach**: the DS7 email should now carry both bounds (`n = 11` and `n = 12`).
+
 ## Status (2026-08-25)
 
 Bound now `s(12) >= 15680/3951 = 3.968616` (was 3.931795), from re-optimising weights with
@@ -67,7 +131,7 @@ Ordered by value, with an honest note on what each is worth.
 
 ## A. Adopt from the Mira / Fort lineage
 
-**A1. Replace the uniform angle net with exact adaptive subdivision of pose space.**
+**A1. Replace the uniform angle net with exact adaptive subdivision of pose space.**  *Corrected 2026-08-26 — see the status above: no erosion-based verifier works at the limit; what is needed is exact verification at zero-margin poses.*
 *This is the single highest-value item.*  Our verifier enumerates angles `θ_k = 2·arctan(k/N)`
 and checks a square shrunk to side `σ_k = 1/(cos δ + sin δ)`.  That shrink is not just a
 verification detail — it is a **handicap on the certificate**, because the LP must produce weights
@@ -103,7 +167,7 @@ becomes readable by anyone in either family.
 
 ## B. Push the bound
 
-**B1. Pin down the ceiling.**  *Partly done* (`search/CEILING.md`, `search/nu_f.py`): rigorous upper bounds `U(s)` on `ν_f` from scaled exact certificates (12.016 at 3.94, 12.26 at 3.955); rigorous lower bounds from explicit packings are too loose (~10–10.8) to show `ν_f ≥ 12` anywhere below 4, so the proved bracket is still the trivial `[3920/997, 4]`.  Heuristic crossing ≈ 3.94–3.97.  Closing the lower side needs direct packing column generation at finer pitch.  Also found: `ν_f(4) = 16` is an open-convention statement; in the closed convention used here `ν_f(4)` is the left limit.  By LP duality the method dies where the fractional packing number
+**B1. Pin down the ceiling.**  **Done 2026-08-26: `s* ∈ [3.968616, 3.99)`, exact (`search/DUAL_EXACT.md`).**  *Was: partly done* (`search/CEILING.md`, `search/nu_f.py`): rigorous upper bounds `U(s)` on `ν_f` from scaled exact certificates (12.016 at 3.94, 12.26 at 3.955); rigorous lower bounds from explicit packings are too loose (~10–10.8) to show `ν_f ≥ 12` anywhere below 4, so the proved bracket is still the trivial `[3920/997, 4]`.  Heuristic crossing ≈ 3.94–3.97.  Closing the lower side needs direct packing column generation at finer pitch.  Also found: `ν_f(4) = 16` is an open-convention statement; in the closed convention used here `ν_f(4)` is the left limit.  By LP duality the method dies where the fractional packing number
 `ν_f(s)` reaches 12; we estimate `s ≈ 3.95–3.96` from partial runs.  Worth computing properly — it
 tells everyone, including us, exactly where this technology stops.
 
@@ -118,7 +182,7 @@ near-binding placement.  Then ask a much smaller question: **how many interior-d
 squares can simultaneously occupy the low-coverage region?**  If that number is below 12, done.
 This is Bentz's layered case analysis, mechanised, with the LP supplying the case split.
 
-**B4. Other open `n`.**  `n = 11` probably gains nothing (`ν_f` reaches 11 well below the current
+**B4. Other open `n`.**  *`n = 11` done 2026-08-26: `s(11) ≥ 3040/797`, and the old claim below was wrong.*  `n = 11` probably gains nothing (`ν_f` reaches 11 well below the current
 3.788854 bound), but the `k² − 4` family — `n = 21, 32, 45` — has the same "just below a perfect
 square" structure that makes `n = 12` work, and nobody has run it.
 
