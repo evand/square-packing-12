@@ -1,5 +1,24 @@
 # Where this could go next
 
+## Status (2026-08-28)
+
+B3, first level, done and measured: **corner-occupancy branch certificates** (`search/BRANCH.md`).
+Single and per-box multipliers, exact verification in Rust and Python, Lean reduction for one
+region and for families, 68 rejection tests, LP driver with checkpoints.  At `s = 3.98` the
+leaves `k = 0, 1, 2` are certified (`certificates/branch/`), the mixed leaf closes per box
+(11.97), and the all-corners leaf `k = 4` is **exactly 12** — a dyadic grid cover whose dual is
+a mass-12 fractional packing with a full unit per corner.  Consequences for the plan:
+
+* **Established**: `COVER(3.99) = 12.2009` (the 12.008 of `DUAL_EXACT.md` was only a lower
+  bound); the pure ceiling is ≈ 3.975–3.98; corner branching gains 0.4–1.5 on the leaves an
+  integral packing does not resemble and nothing on the one it does.
+* **Next (extension)**: level 2 = wall-strip occupancy (eight boxes; the `k = 4` grid cover and
+  its dual measure locate the eight units of mass).  Needs the LP loop redesigned first: a leaf
+  is 3–8 h now (IPM cost superlinear in rows, verifier quadratic in atoms; see BRANCH.md
+  "Compute"); level 2 has dozens of leaves.  Candidates: solve the dual packing LP directly with
+  column generation, or row-and-column generation with a persistent basis (highspy).
+* **Not worth it**: squeezing the marginal bound `s(12) ≥ ~3.975` from the corner level.
+
 ## Status (2026-08-26)
 
 Five things were measured today; they are separated below into what is **established** and
